@@ -1,0 +1,39 @@
+name: Get.Short.Region
+description: Script that convert long region to short version
+inputs:
+  region:
+    required: true
+    description: Full region name
+outputs:
+  short_region:
+    description: Description of example output.
+    value: ${{ steps.get-short-region.outputs.short_region }}
+runs:
+  using: "composite"
+  steps:
+    - name: Get short region
+      id: get-short-region
+      shell: bash
+      run: |
+        case ${{ inputs.region }} in
+            "eu-west-1")
+                echo "euw1"
+                echo "short_region=euw1" >> "$GITHUB_OUTPUT"
+                ;;
+            "af-south-1")
+                echo "afs1"
+                echo "short_region=afs1" >> "$GITHUB_OUTPUT"
+                ;;
+            "ap-northeast-1")
+                echo "apne1"
+                echo "short_region=apne1" >> "$GITHUB_OUTPUT"
+                ;;
+            "ca-central-1")
+                echo "cac1"
+                echo "short_region=cac1" >> "$GITHUB_OUTPUT"
+                ;;
+            *)
+                echo "Region not found"
+                exit 1
+                ;;
+        esac
